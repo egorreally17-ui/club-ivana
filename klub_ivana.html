@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клуб Івана — Клуб геймерів</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d35;--text:#f4f6ff;--muted:#b8c1dc;--accent:#8b5cf6;--accent2:#22d3ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top right,#20265a 0,#0b1020 48%);color:var(--text);min-height:100vh}
+header{padding:24px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff18}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:.4px}.logo span{color:var(--accent2)}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav button,.action{border:1px solid #ffffff25;background:#ffffff0c;color:var(--text);padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:700;transition:.2s}
+nav button:hover,nav button.active,.action{background:linear-gradient(110deg,var(--accent),#5865f2);border-color:transparent}
+main{max-width:1050px;margin:0 auto;padding:64px 24px 40px}
+.page{display:none;animation:fade .3s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{color:var(--accent2);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;margin:14px 0 20px}
+h2{font-size:clamp(2rem,5vw,3rem);margin:12px 0 18px}
+p{color:var(--muted);font-size:1.1rem;line-height:1.75;max-width:720px}
+.hero{padding:44px 0 30px}
+.tag{display:inline-block;padding:8px 12px;border-radius:999px;background:#8b5cf626;color:#d9ccff;margin:6px 6px 0 0;font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:30px 0}
+.card{background:linear-gradient(145deg,#1a2442,#11182d);border:1px solid #ffffff15;border-radius:18px;padding:22px}
+.card .emoji{font-size:2rem}.card h3{margin:12px 0 8px}.card p{font-size:1rem;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.action{text-decoration:none;display:inline-block;padding:14px 20px}
+.action.secondary{background:#ffffff0c;border:1px solid #ffffff30}
+.note{border-left:3px solid var(--accent2);padding:12px 18px;background:#22d3ee0c;border-radius:0 12px 12px 0;margin-top:24px;color:var(--muted);max-width:720px}
+footer{text-align:center;color:#7f8aaa;padding:28px 16px;border-top:1px solid #ffffff15;font-size:.9rem}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}main{padding-top:40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎮 <span>Клуб Івана</span></div>
+  <nav aria-label="Навігація сайтом">
+    <button class="active" data-page="intro">Вступ</button>
+    <button data-page="about">Про клуб</button>
+    <button data-page="join">Як вступити</button>
+  </nav>
+</header>
+<main>
+  <section class="page active" id="intro">
+    <div class="hero">
+      <div class="eyebrow">Спільнота геймерів</div>
+      <h1>Клуб Івана</h1>
+      <p>Місце, де геймери знаходять команду, діляться досвідом, відкривають нові ігри та просто добре проводять час. Тут важливі дружба, повага й любов до відеоігор.</p>
+      <span class="tag">🎯 Грай разом</span><span class="tag">🤝 Знаходь друзів</span><span class="tag">🏆 Розвивай навички</span>
+      <div class="actions"><button class="action" data-go="about">Дізнатися про клуб →</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="about">
+    <div class="eyebrow">Наша спільнота</div>
+    <h2>Про що наш клуб?</h2>
+    <p>«Клуб Івана» — це спільнота людей, які захоплюються комп’ютерними та консольними іграми. Ми об’єднуємося, щоб грати разом, спілкуватися, обговорювати новинки та допомагати одне одному ставати кращими гравцями.</p>
+    <div class="cards">
+      <article class="card"><div class="emoji">🎮</div><h3>Спільні ігри</h3><p>Граємо в улюблені багатокористувацькі ігри та створюємо команди.</p></article>
+      <article class="card"><div class="emoji">💡</div><h3>Обмін досвідом</h3><p>Ділимося порадами, тактиками й корисними ігровими новинами.</p></article>
+      <article class="card"><div class="emoji">🏆</div><h3>Турніри та челенджі</h3><p>Організовуємо дружні змагання, щоб перевірити свої навички.</p></article>
+    </div>
+    <div class="note">Наша мета — створити дружню атмосферу, у якій кожен учасник почуватиметься частиною команди.</div>
+    <div class="actions"><button class="action secondary" data-go="intro">← Назад</button><button class="action" data-go="join">Як приєднатися →</button></div>
+  </section>
+
+  <section class="page" id="join">
+    <div class="eyebrow">Стань частиною команди</div>
+    <h2>Як увійти до клубу?</h2>
+    <p>Приєднатися до «Клубу Івана» просто! Не потрібно бути професійним гравцем — достатньо любити відеоігри, поважати інших і хотіти спілкуватися.</p>
+    <div class="cards">
+      <article class="card"><div class="emoji">1️⃣</div><h3>Май бажання</h3><p>Обери ігри, які тобі подобаються, та будь готовий грати в команді.</p></article>
+      <article class="card"><div class="emoji">2️⃣</div><h3>Познайомся з учасниками</h3><p>Розкажи про себе, свої улюблені ігри та платформу, на якій граєш.</p></article>
+      <article class="card"><div class="emoji">3️⃣</div><h3>Дотримуйся правил</h3><p>Поважай інших гравців, не ображай учасників і грай чесно.</p></article>
+    </div>
+    <div class="note"><strong>Головне правило:</strong> у нашому клубі важливі не лише перемоги, а й командний дух та гарне спілкування.</div>
+    <div class="actions"><button class="action secondary" data-go="about">← Про клуб</button><button class="action" data-go="intro">На головну сторінку ↗</button></div>
+  </section>
+</main>
+<footer>© 2026 Клуб Івана · Грай чесно, спілкуйся з повагою та отримуй задоволення!</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const navButtons=[...document.querySelectorAll('nav button')];
+function showPage(id){
+  pages.forEach(page=>page.classList.toggle('active',page.id===id));
+  navButtons.forEach(button=>button.classList.toggle('active',button.dataset.page===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+navButtons.forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.go)));
+</script>
+</body>
+</html>
